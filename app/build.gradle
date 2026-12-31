@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.blackoutstudios.ridgeline'
+    compileSdk 36
+    defaultConfig {
+        // If Ridgeline is already in Play Console, this must match the package name shown there.
+        applicationId 'com.blackoutstudios.ridgeline'
+        minSdk 26
+        targetSdk 36
+        // Must be higher than any version already uploaded.
+        versionCode 100
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            // The upload key comes from the environment, never from this folder.
+            def f = System.getenv('RIDGELINE_KEYSTORE')
+            if (f) {
+                storeFile file(f)
+                storePassword System.getenv('RIDGELINE_STORE_PASSWORD')
+                keyAlias System.getenv('RIDGELINE_KEY_ALIAS')
+                keyPassword System.getenv('RIDGELINE_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('RIDGELINE_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

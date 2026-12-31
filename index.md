@@ -6,7 +6,7 @@ Ridgeline is a motorbike game for Android and the web, made by Blackout Studios.
 
 ## The short version
 
-You can ride alone without sending us anything. If you choose to ride online, the game sends what other riders need to see and hear you. There are no accounts, no ads, no analytics and no tracking, and we never sell data.
+You can ride alone without sending us anything. If you choose to ride online, the game sends what other riders need to see and hear you. There are no accounts and no analytics of our own. The Android app offers optional ads from Google, which you see only if you tap a button to watch one. The web version has no ads. We never sell data.
 
 ## What stays on your device
 
@@ -14,6 +14,22 @@ You can ride alone without sending us anything. If you choose to ride online, th
 - **Your list of blocked riders** is saved only on your device. It is sent to a room while you are in it, so the room can keep you apart.
 
 Uninstalling the app, or clearing the site's data in your browser, deletes these.
+
+## Ads in the Android app
+
+The Android app can offer an ad in exchange for a reward in the game. It is always your choice, and the game can be played in full without watching any. The web version has no ads.
+
+The ads come from **Google AdMob**. To load and show ads, to choose and measure them, and to stop fraud, Google's software in the app may collect and share:
+
+- your device's advertising ID and other device identifiers;
+- your IP address, which can show your approximate location;
+- how you interact with the ads, and technical information about the app and device.
+
+This can happen when the app starts, so that an ad is ready if you want one. Depending on your choices and where you live, ads may be personalised. In places where the law requires it, the app asks for your consent first, and you can change your answer under **Settings > Ad choices**. On any Android phone you can also reset or delete your advertising ID in the phone's settings.
+
+[How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites)
+
+We do not give Google your rider name, your messages or anything else you type.
 
 ## What is sent when you ride online
 
@@ -41,8 +57,9 @@ In a room, open the online menu, choose **Riders**, scroll to **Safety** and tap
 - **Cloudflare** runs the room server and sees your IP address while you are connected.
 - **GitHub** hosts the web version and these pages.
 - **Google Play** may collect information when you download or update the app.
+- **Google AdMob** provides the optional ads in the Android app, as described above.
 
-Each follows its own privacy policy. We do not share your data with anyone else, unless the law requires it.
+Each follows its own privacy policy. Apart from these, we do not share your data with anyone, unless the law requires it.
 
 All online traffic is encrypted on its way to and from our server.
 

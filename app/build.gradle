@@ -1,6 +1,18 @@
 plugins { id 'com.android.application' }
 
+def ads = new Properties()
+file('../ads.properties').withInputStream { ads.load(it) }
+def adApp = (ads.getProperty('appId') ?: '').trim()
+def adUnit = (ads.getProperty('rewarded') ?: '').trim()
+// Google's public test IDs
+def testApp = 'ca-app-pub-3940256099942544~3347511713'
+def testUnit = 'ca-app-pub-3940256099942544/5224354917'
+if (adApp && !(adApp ==~ /ca-app-pub-\d{16}~\d{10}/)) throw new GradleException('ads.properties: appId is not an AdMob app ID')
+if (adUnit && !(adUnit ==~ /ca-app-pub-\d{16}\/\d{10}/)) throw new GradleException('ads.properties: rewarded is not an AdMob ad unit ID')
+if (adApp.isEmpty() != adUnit.isEmpty()) throw new GradleException('ads.properties: fill in both IDs, or neither')
+
 android {
+    buildFeatures { buildConfig true }
     namespace 'com.blackoutstudios.ridgeline'
     compileSdk 36
     defaultConfig {
@@ -25,7 +37,14 @@ android {
         }
     }
     buildTypes {
+        debug {
+            manifestPlaceholders = [adApp: testApp]
+            buildConfigField 'String', 'AD_UNIT', "\"${testUnit}\""
+        }
         release {
+            // without your own IDs a release has no ads: test ads must never reach players
+            manifestPlaceholders = [adApp: adApp ?: testApp]
+            buildConfigField 'String', 'AD_UNIT', "\"${adUnit}\""
             minifyEnabled false
             if (System.getenv('RIDGELINE_KEYSTORE')) signingConfig signingConfigs.release
         }
@@ -34,4 +53,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
 }

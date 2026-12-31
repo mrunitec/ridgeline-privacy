@@ -15,6 +15,9 @@
         android:enableOnBackInvokedCallback="false"
         android:hardwareAccelerated="true"
         android:theme="@style/Game">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${adApp}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

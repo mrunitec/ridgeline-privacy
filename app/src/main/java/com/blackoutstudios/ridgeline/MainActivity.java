@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private PermissionRequest waiting;
     private long lastBack;
+    private Ads ads;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -59,7 +60,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
-        web.addJavascriptInterface(new Photos(), "RidgelineApp");
+        web.addJavascriptInterface(new App(), "RidgelineApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -111,7 +112,10 @@ public class MainActivity extends Activity {
             }
         });
 
+        ads = new Ads(this, earned ->
+            web.evaluateJavascript("window.RLads&&RLads.done(" + earned + ")", null));
         web.loadUrl("https://" + HOST + PATH);
+        ads.start();
     }
 
     private static boolean isGame(Uri u) {
@@ -179,6 +183,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        ads.refresh();
     }
 
     @Override
@@ -187,8 +192,29 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** Saves a photo-mode picture to Pictures/Ridgeline. */
-    private class Photos {
+    /** What the game may ask the app to do. */
+    private class App {
+        @JavascriptInterface
+        public boolean adReady() {
+            return ads.ready();
+        }
+
+        @JavascriptInterface
+        public void showAd() {
+            runOnUiThread(() -> ads.show());
+        }
+
+        @JavascriptInterface
+        public boolean adChoices() {
+            return ads.choices();
+        }
+
+        @JavascriptInterface
+        public void openAdChoices() {
+            runOnUiThread(() -> ads.openChoices());
+        }
+
+        /** Saves a picture to Pictures/Ridgeline. */
         @JavascriptInterface
         public void save(String b64) {
             boolean ok = false;
